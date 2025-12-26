@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enter Name</title>
+
+    <style>
+        body {
+            background: url("background.jpg") no-repeat center center/cover;
+            height: 100vh;
+            margin: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 30px 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        input {
+            padding: 10px;
+            width: 220px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            border-radius: 8px;
+            border: none;
+            background-color: #ff5e78;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e94a63;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Enter Your Name</h2>
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter your name"
+        onkeydown="if(event.key === 'Enter') goNext()"
+    >
+
+    <br>
+
+    <button onclick="goNext()">OK</button>
+</div>
+
+<script>
+    function goNext() {
+        const name = document.getElementById("name").value
+            .trim()
+            .toLowerCase();
+
+        const pages = {
+            abhina: "abhina.html",
+            anju: "anju.html",
+            sreekuttan: "sreekuttan.html",
+            suraj: "suraj.html",
+            devika: "devika.html",
+            nayana: "nayana.html",
+            anzila: "anzila.html",
+            alwin: "alwin.html",
+            abhirami: "abhirami.html"
+        };
+
+        if (name === "") {
+            alert("Please enter your name");
+            return;
+        }
+
+        window.location.href = pages[name] || "default.html";
+    }
+</script>
+
+</body>
+</html>
